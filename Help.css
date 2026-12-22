@@ -1,0 +1,392 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+    background: #f8f9fa;
+}
+
+.popup {
+    position: fixed;
+    right: 20px;
+    top: 50px;
+    width: 300px;
+    background: white;
+    padding: 20px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    display: none;
+    z-index: 2000;
+}
+.popup.show { display: block; }
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background: rgba(255, 255, 255, 1);
+    box-shadow: none;
+    opacity: 1;
+    transition: opacity 0.1s ease-in-out, background 0.1s ease-in-out;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.nav-icons {
+    display: flex;
+    gap: 20px;
+    margin-right: 30px;
+    z-index: 1003;
+    position: relative;
+}
+
+.icon {
+    font-size: 20px;
+    color: #333;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+.icon:hover { color: #007BFF; }
+
+.side-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 250px;
+    height: 100%;
+    background: #fff;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.3);
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    z-index: 1001;
+    padding: 20px;
+}
+.side-menu.open { transform: translateX(0); }
+
+.side-menu h2 {
+    font-size: 22px;
+    color: #333;
+    margin-bottom: 25px; 
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.side-menu ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+.side-menu ul li {
+    margin-bottom: 15px;
+}
+
+.side-menu ul li a,
+.back-button {
+    font-size: 18px;
+    color: #555;
+    text-decoration: none;
+    display: block;
+    padding: 10px;
+    border-radius: 5px;
+    transition: background-color 0.3s, color 0.3s;
+    text-align: center;
+    background: none;
+    border: none;
+    width: 100%;
+    cursor: pointer;
+}
+
+.side-menu ul li a:hover,
+.back-button:hover {
+    background-color: #007BFF;
+    color: #fff;
+}
+
+.search-menu {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 250px;
+    height: 100%;
+    background: #fff;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.3);
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+    z-index: 1001;
+}
+.search-menu.open { transform: translateX(0); }
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease;
+    z-index: 1000;
+    pointer-events: none;
+}
+.overlay.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.content {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    padding: 30px;
+    margin: 20px auto;
+    max-width: 1200px;
+}
+
+#question {
+    width: 80%;
+    max-width: 600px;
+    padding: 12px 20px;
+    margin: 20px auto;
+    display: block;
+    border: 2px solid #007BFF;
+    border-radius: 30px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+#question:focus {
+    outline: none;
+    border-color: #0056b3;
+    box-shadow: 0 0 8px rgba(0,123,255,0.3);
+}
+
+.login-modal, .register-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 300px;
+    padding: 20px;
+    background-color: #fff;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    z-index: 1500;
+    display: none;
+}
+
+.modal-close-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 24px;
+    cursor: pointer;
+    color: #333;
+}
+
+.modal-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-form input {
+    margin: 10px 0;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.modal-form button {
+    padding: 10px;
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.modal-form button:hover {
+    background-color: #0056b3;
+}
+
+.switch-modal {
+    margin-top: 10px;
+    text-align: center;
+}
+
+.switch-modal a {
+    color: #007bff;
+    cursor: pointer;
+}
+
+.question-list {
+    margin-bottom: 20px;
+}
+
+.question-list h2 {
+    color: #2c3e50;
+    border-bottom: 2px solid #007BFF;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+}
+
+.question {
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.question:hover {
+    background: #e9ecef;
+    transform: translateX(5px);
+}
+
+.answer {
+    padding: 15px;
+    margin: 10px 0;
+    background: #fff;
+    border-left: 3px solid #007BFF;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    color: #666;
+    display: none;
+}
+.answer.active {
+    display: block;
+}
+
+.submenu {
+    display: none;
+}
+.submenu.active {
+    display: block;
+}
+
+.hiddenn {
+    display: none;
+}
+
+.us {
+    padding: 40px 20px;
+    text-align: center;
+    background: #f5f5f5;
+    margin-top: 60px;
+}
+.us h1 {
+    font-size: 1.2rem;
+    color: #444;
+    margin-bottom: 20px;
+}
+.us p {
+    color: #666;
+    margin: 8px 0;
+}
+.us li {
+    list-style: none;
+    margin: 15px 0;
+}
+.us a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+@media screen and (min-width: 1200px) {
+    .content {
+        max-width: 1200px;
+        padding: 30px 20px;
+    }
+    .logo {
+        font-size: 24px;
+    }
+    .nav-icons {
+        gap: 20px;
+        margin-right: 30px;
+    }
+    .side-menu, .search-menu {
+        width: 250px;
+        padding: 20px;
+    }
+}
+
+@media screen and (min-width: 768px) and (max-width: 1199px) {
+    header {
+        padding: 12px 15px;
+    }
+    .logo {
+        font-size: 22px;
+    }
+    .nav-icons {
+        gap: 15px;
+        margin-right: 20px;
+    }
+    .side-menu, .search-menu {
+        width: 220px;
+        padding: 15px;
+    }
+    .side-menu h2 {
+        font-size: 20px;
+    }
+    .content {
+        max-width: 1000px;
+        padding: 25px 15px;
+        margin: 20px auto;
+    }
+    .popup {
+        width: 280px;
+        right: 10px;
+    }
+}
+
+@media screen and (max-width: 767px) {
+    header {
+        padding: 10px;
+    }
+    .logo {
+        font-size: 20px;
+    }
+    .nav-icons {
+        gap: 10px;
+        margin-right: 10px;
+    }
+    .icon {
+        font-size: 18px;
+    }
+    .side-menu, .search-menu {
+        width: 180px;
+        padding: 10px;
+    }
+    .side-menu h2 {
+        font-size: 18px;
+    }
+    .content {
+        max-width: 100%;
+        padding: 20px 10px;
+        margin: 10px auto;
+    }
+    .popup {
+        width: 90%;
+        right: 5%;
+    }
+    .modal-form input, .modal-form button {
+        font-size: 14px;
+        padding: 8px;
+    }
+    .login-modal, .register-modal {
+        width: 90%;
+        padding: 15px;
+    }
+}

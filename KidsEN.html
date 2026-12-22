@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kids</title>
+    <link rel="stylesheet" href="Kids.css">
+</head>
+<body>
+<header>
+    <div class="logo" id="menu-logo">FashFuse</div>
+    <nav class="nav-icons">
+        <a href="HomepageEN.html" class="icon"><i class="fas fa-home"></i></a>
+        <a href="SearchEN.html" class="icon"><i class="fas fa-search"></i></a>
+        <a id="login-logo" class="icon"><i class="fas fa-user"></i></a>
+        <a href="FavouritesEN.html" class="icon"><i class="fas fa-heart"></i></a>
+        <a id="cart-logo" class="icon"><i class="fas fa-shopping-cart"></i></a>
+    </nav>
+</header>
+
+<!-- 登录和注册窗口 -->
+<div class="login-modal" id="login-modal">
+    <div class="modal-close-btn" onclick="closeLoginModal()">&times;</div>
+    <h2>Login</h2>
+    <form class="modal-form" id="login-form">
+        <input type="email" placeholder="Email" required>
+        <input type="password" placeholder="Password" required>
+        <button type="submit">Login</button>
+    </form>
+    <div class="switch-modal">
+        <p>Don't have an account? <a onclick="showRegisterModal()">Register here</a></p>
+    </div>
+</div>
+
+<div class="register-modal" id="register-modal">
+    <div class="modal-close-btn" onclick="closeRegisterModal()">&times;</div>
+    <h2>Register</h2>
+    <form class="modal-form" id="register-form">
+        <input type="text" id="register-username" placeholder="Username" pattern="^\w{1,8}$" required>
+        <input type="email" placeholder="Email" required>
+        <input type="password" id="register-password" placeholder="Password" pattern="^(?=.*[a-zA-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{1,16}$" required>
+        <input type="password" id="confirm-password" placeholder="Confirm Password" required>
+        <button type="submit">Register</button>
+    </form>
+    <div class="switch-modal">
+        <p>Already have an account? <a onclick="showLoginModal()">Login here</a></p>
+    </div>
+</div>
+  <section class="kids-main-categories">
+    <h2 style="text-align: center; margin-top: 40px;">Kids' Clothing Categories</h2>
+    <div class="category-row">
+      <a href="#" class="category-block">
+        <img src="kids-top.png" alt="Tops">
+        <p>Tops</p>
+        <span>T-shirts / Sweatshirts / Shirts</span>
+      </a>
+      <a href="#" class="category-block">
+        <img src="kids-bottom.png" alt="Bottoms">
+        <p>Bottoms</p>
+        <span>Shorts / Pants / Leggings</span>
+      </a>
+      <a href="#" class="category-block">
+        <img src="kids-outerwear.png" alt="Outerwear">
+        <p>Outerwear</p>
+        <span>Padded Jackets / Trench Coats / Blazers</span>
+      </a>
+      <a href="#" class="category-block">
+        <img src="kids-uniform.png" alt="School / Kindergarten Uniforms">
+        <p>School / Kindergarten Uniforms</p>
+        <span>Kindergarten Uniforms / Performance Outfits / Uniforms</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="us">
+    <h1> This website is sponsored and supported by Grand Lisboa Macau!</h1>
+    <p> Lil XiAng </p>
+    <p> Meritor </p>
+    <p> Poertu </p>
+    <p>(The above rankings are in no particular order!)</p>
+    <li><a href="Help.html">Help</a></li>
+    <li><a href="Feedback.html">Feedback</a></li>
+</div>
+    
+
+    <nav id="side-menu" class="side-menu">
+        <div id="main-menu">
+            <h2>menu</h2>
+            <ul>
+                <li><a href="MenEN.html" o>Men</a></li>
+                <li><a href="WomenEN.html" >Women</a></li>
+                <li><a href="KidsEN.html" >Kids</a></li>
+            </ul>
+        </div>
+    </nav>
+
+<nav id="search-menu" class="search-menu">
+    <h2>Shopping Cart</h2>
+    <p>Your cart is empty.</p>
+</nav>
+
+<div id="overlay" class="overlay"></div>
+
+<script>
+    document.getElementById("menu-logo").addEventListener("click", function() {
+        document.getElementById("side-menu").classList.add("open");
+        document.getElementById("overlay").classList.add("open");
+    });
+
+    document.getElementById("cart-logo").addEventListener("click", function() {
+        document.getElementById("search-menu").classList.add("open");
+        document.getElementById("overlay").classList.add("open");
+    });
+
+    document.getElementById("overlay").addEventListener("click", function() {
+        document.getElementById("side-menu").classList.remove("open");
+        document.getElementById("search-menu").classList.remove("open");
+        document.getElementById('login-modal').style.display = 'none';
+        document.getElementById('register-modal').style.display = 'none';
+        document.getElementById("overlay").classList.remove("open");
+
+    });
+
+    function showLoginModal() {
+        document.getElementById('login-modal').style.display = 'block';
+        document.getElementById('register-modal').style.display = 'none';
+        document.getElementById('overlay').classList.add('show'); 
+        document.getElementById("overlay").classList.add("open");
+        }
+        document.getElementById("login-logo").addEventListener("click", showLoginModal);
+ 
+    function closeLoginModal() {
+        document.getElementById('login-modal').style.display = 'none';
+        document.getElementById('overlay').classList.remove('open'); 
+    }
+
+   
+    function showRegisterModal() {
+        document.getElementById('register-modal').style.display = 'block';
+        document.getElementById('login-modal').style.display = 'none';
+        document.getElementById('overlay').classList.add('open'); 
+    }
+
+  
+    function closeRegisterModal() {
+        document.getElementById('register-modal').style.display = 'none';
+        document.getElementById('overlay').classList.remove('open'); 
+    }
+
+   
+    document.getElementById('register-form').addEventListener('submit', function(event) {
+        const password = document.getElementById('register-password').value.trim();
+        const confirmPassword = document.getElementById('confirm-password').value.trim();
+
+        if (password !== confirmPassword) {
+            alert("Passwords do not match!");
+            event.preventDefault(); 
+            return false; 
+        }
+    });
+    function togglePlay() {
+        let video = document.getElementById('background-video');
+        let playPauseBtn = document.getElementById('play-pause-btn');
+
+        video.paused ? video.play() : video.pause();
+        playPauseBtn.innerHTML = `<i class="fas ${video.paused ? 'fa-play' : 'fa-pause'}"></i>`;
+    }
+
+    function toggleMute() {
+        let video = document.getElementById('background-video');
+        let muteUnmuteBtn = document.getElementById('mute-unmute-btn');
+
+        video.muted = !video.muted;
+        muteUnmuteBtn.innerHTML = `<i class="fas ${video.muted ? 'fa-volume-mute' : 'fa-volume-up'}"></i>`;
+    }
+    function showSubMenu(type) {
+        document.getElementById("main-menu").classList.add("hiddenn");
+        document.getElementById("submenu-" + type).classList.add("active");
+    }
+
+    function backToMainMenu() {
+        document.getElementById("main-menu").classList.remove("hiddenn");
+        document.querySelectorAll(".submenu").forEach(menu => {
+            menu.classList.remove("active");
+        });
+    }
+document.getElementById('login-form').addEventListener('submit', function(event) {
+        var email = document.querySelector('#login-form input[type="email"]').value.trim();
+        var password = document.querySelector('#login-form input[type="password"]').value.trim();
+        var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailPattern.test(email)) {
+            alert("Please enter a valid email address");
+           event.preventDefault();
+            return;
+        }
+        if (password === "") {
+            alert("Password cannot be empty");
+            event.preventDefault();
+            return;
+        }
+    });
+
+    document.getElementById('register-form').addEventListener('submit', function(event) {
+        var username = document.getElementById('register-username').value.trim();
+        var email = document.querySelector('#register-form input[type="email"]').value.trim();
+        var password = document.getElementById('register-password').value.trim();
+        var confirmPassword = document.getElementById('confirm-password').value.trim();
+        var usernamePattern = /^\w{1,8}$/;
+        var passwordPattern = /^(?=.*[a-zA-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{1,16}$/;
+        var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!usernamePattern.test(username)) {
+            alert("Invalid username format. It should be 1-8 characters long, containing letters, numbers, or underscores");
+            event.preventDefault();
+            return;
+        }
+        if (!emailPattern.test(email)) {
+            alert("Please enter a valid email address");
+            event.preventDefault();
+            return;
+        }
+        if (!passwordPattern.test(password)) {
+            alert("Invalid password format. It should be 1-16 characters long and must include at least one letter, one number, and one special character (@$!%*?&)");
+            event.preventDefault();
+            return;
+        }
+        if (password !== confirmPassword) {
+            alert("Passwords do not match");
+            event.preventDefault();
+            return;
+        }
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <title>Welcome!</title>
+    <link rel="stylesheet" href="Welcome!.css" />
+
+</head>
+<body>
+    <div class="LOGO">
+        <h1>FashFuse</h1>
+    </div>
+
+    <div class="TEXT">
+        <p id="language-text">Select Your Language</p>
+        <select id="language-select">
+            <option value="ENGLISH">English</option>
+            <option value="CHINESE">中文</option>
+        </select>
+        <button id="english-button" onclick="location.href='HomepageEN.html'">LET'S GO!</button>
+        <button id="chinese-button" onclick="location.href='HomepageCH.html'" style="display: none;">出发吧!</button>
+    </div>
+
+    <div class="BACK">
+        <img src="Welcome.jpg" alt="Welcome Image">
+    </div>
+
+    <div class="us">
+        <h1 id="us-title">This website is sponsored and supported by Grand Lisboa Macau!</h1>
+        <p id="us-content">Lil XiAng</p>
+        <p id="us-content">Taiping</p>
+        <p id="us-content">Poertu</p>
+        <p id="us-content">(The above rankings are in no particular order!)</p>
+    </div>
+
+    <script>
+        const languageSelect = document.getElementById('language-select');
+        const englishButton = document.getElementById('english-button');
+        const chineseButton = document.getElementById('chinese-button');
+        const languageText = document.getElementById('language-text');
+        const usTitle = document.getElementById('us-title');
+        const usContent = document.querySelectorAll('#us-content');
+      
+        const languageData = {
+          ENGLISH: {
+            languageText: 'Select Your Language',
+            usTitle: 'This website is passionately crafted by FF (FashFuse).',
+            usContent: [
+              'Lil XiAng',
+              'Taiping',
+              'Poertu',
+              '(The above rankings are in no particular order!)'
+            ],
+            englishButtonDisplay: 'inline-block',
+            chineseButtonDisplay: 'none'
+          },
+          CHINESE: {
+            languageText: '选择您的语言',
+            usTitle: '本网站由FF(FashFuse)倾情制作。',
+            usContent: [
+              '阿相',
+              '梅莉托',
+              '破耳兔',
+              '（以上排名不分先后！）'
+            ],
+            englishButtonDisplay: 'none',
+            chineseButtonDisplay: 'inline-block'
+          }
+        };
+      
+        languageSelect.addEventListener('change', function() {
+          const selectedLanguage = languageSelect.value;
+          if (languageData[selectedLanguage]) {
+            const data = languageData[selectedLanguage];
+            languageText.textContent = data.languageText;
+            usTitle.textContent = data.usTitle;
+            usContent.forEach((el, i) => el.textContent = data.usContent[i]);
+            englishButton.style.display = data.englishButtonDisplay;
+            chineseButton.style.display = data.chineseButtonDisplay;
+          }
+        });
+      
+        // 初始化触发一次 change 事件
+        languageSelect.dispatchEvent(new Event('change'));
+      </script>
+</body>
+</html>

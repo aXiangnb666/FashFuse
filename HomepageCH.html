@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>主页</title>
+    <link rel="stylesheet" href="HomepageEN.css">
+</head>
+<body>
+<header>
+    <div class="logo" id="menu-logo">FashFuse</div>
+    <nav class="nav-icons">
+        <a href="HomepageCH.html" class="icon"><i class="fas fa-home"></i></a>
+        <a href="SearchCH.html" class="icon"><i class="fas fa-search"></i></a>
+        <a id="login-logo" class="icon"><i class="fas fa-user"></i></a>
+        <a href="FavouritesCH.html" class="icon"><i class="fas fa-heart"></i></a>
+        <a id="cart-logo" class="icon"><i class="fas fa-shopping-cart"></i></a>
+    </nav>
+</header>
+
+<!-- 登录和注册窗口 -->
+<div class="login-modal" id="login-modal">
+    <div class="modal-close-btn" onclick="closeLoginModal()">&times;</div>
+    <h2>登陆</h2>
+    <form class="modal-form" id="login-form">
+        <input type="email" placeholder="邮箱" required>
+        <input type="password" placeholder="密码" required>
+        <button type="submit">登陆</button>
+    </form>
+    <div class="switch-modal">
+        <p>还没有账号？ <a onclick="showRegisterModal()">在此注册</a></p>
+    </div>
+</div>
+
+<div class="register-modal" id="register-modal">
+    <div class="modal-close-btn" onclick="closeRegisterModal()">&times;</div>
+    <h2>注册</h2>
+    <form class="modal-form" id="register-form">
+        <input type="text" id="register-username" placeholder="用户名" pattern="^\w{1,8}$" required>
+        <input type="email" placeholder="邮箱" required>
+        <input type="password" id="register-password" placeholder="密码" pattern="^(?=.*[a-zA-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{1,16}$" required>
+        <input type="password" id="confirm-password" placeholder="确认密码" required>
+        <button type="submit">注册</button>
+    </form>
+    <div class="switch-modal">
+        <p>已有账号？ <a onclick="showLoginModal()">在此登陆</a></p>
+    </div>
+</div>
+
+    <div class="video-container">
+        <video id="background-video" autoplay loop muted>
+            <source src="movie.mp4" type="video/mp4">
+            您的浏览器不支持此视频。
+        </video>
+        <div class="video-controls">
+            <button id="play-pause-btn" onclick="togglePlay()"><i class="fas fa-play"></i></button>
+            <button id="mute-unmute-btn" onclick="toggleMute()"><i class="fas fa-volume-mute"></i></button>
+        </div>
+    </div>
+
+
+    <div class="content">
+        <div id="women-content" class="hidden">
+            <h1>WOMEN</h1>
+            <div class="gallery">
+                <a href="GoodEN.html" class="gallery-item">
+                    <img src="women1.jpg" alt="Women Item 1">
+                    <div class="description">荷叶边装饰连衣裙</div>
+                </a>
+                <a href="GoodEN.html" class="gallery-item">
+                    <img src="women2.jpg" alt="Women Item 2">
+                    <div class="description">罗纹针织海滩连衣裙</div>
+                </a>
+                <a href="GoodEN.html" class="gallery-item">
+                    <img src="women3.jpg" alt="Women Item 3">
+                    <div class="description">亚麻混纺衬衫裙</div>
+                </a>
+            </div>
+        </div>
+    
+        <div id="men-content" class="hidden">
+            <h1>MEN</h1>
+            <div class="gallery">
+                <a href="GoodEN.html" class="gallery-item">
+                    <img src="men1.jpg" alt="Men Item 1">
+                    <div class="description">宽松牛仔裤</div>
+                </a>
+                <a href="GoodEN.html" class="gallery-item">
+                    <img src="men2.jpg" alt="Men Item 2">
+                    <div class="description">宽松版型T恤</div>
+                </a>
+                <a href="GoodEN.html" class="gallery-item">
+                    <img src="men3.jpg" alt="Men Item 3">
+                    <div class="description">宽松牛仔裤</div>
+                </a>
+            </div>
+        </div>
+    
+        <div id="kids-content" class="hidden">
+            <h1>KIDS</h1>
+            <div class="gallery">
+                <a href="GoodEN.html" class="gallery-item">
+                    <img src="kids1.jpg" alt="Kids Item 1">
+                    <div class="description">绉褶吊带上衣</div>
+                </a>
+                <a href="GoodEN.html" class="gallery-item">
+                    <img src="kids2.jpg" alt="Kids Item 2">
+                    <div class="description">亚麻混纺套装</div>
+                </a>
+                <a href="GoodEN.html" class="gallery-item">
+                    <img src="kids3.jpg" alt="Kids Item 3">
+                    <div class="description">印花纯棉T恤</div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="us">
+        <h1>本网站由FF(FashFuse)倾情制作。</h1>
+        <p> 阿相 </p>
+        <p> 梅莉托</p>
+        <p> 破耳兔 </p>
+        <p>（以上排名不分先后！）</p>
+        <li><a href="HelpCH.html">帮助</a></li>
+        <li><a href="FeedbackCH.html">反馈</a></li>
+    </div>
+        
+
+
+<nav id="side-menu" class="side-menu">
+    <div id="main-menu">
+        <h2>菜单</h2>
+        <ul>
+            <li><a href="MenCH.html" >男士</a></li>
+            <li><a href="WomenCH.html" >女士</a></li>
+            <li><a href="KidsCH.html" >儿童</a></li>
+        </ul>
+    </div>
+</nav>
+
+<nav id="search-menu" class="search-menu">
+    <h2>购物车</h2>
+    <p>您的购物车为空。</p>
+</nav>
+
+<div id="overlay" class="overlay"></div>
+
+<script>
+    window.addEventListener("scroll", function() {
+        let scrollPosition = window.scrollY;
+        let maxScroll = 1000; // 多少滚动距离达到完全可见
+        let opacity = Math.min(scrollPosition / maxScroll, 1);
+        let header = document.querySelector("header");
+        header.style.opacity = opacity;
+        header.style.background = `rgba(255, 255, 255, ${opacity})`;
+    });
+    document.getElementById("menu-logo").addEventListener("click", function() {
+        document.getElementById("side-menu").classList.add("open");
+        document.getElementById("overlay").classList.add("open");
+    });
+
+    document.getElementById("cart-logo").addEventListener("click", function() {
+        document.getElementById("search-menu").classList.add("open");
+        document.getElementById("overlay").classList.add("open");
+    });
+
+    document.getElementById("overlay").addEventListener("click", function() {
+        document.getElementById("side-menu").classList.remove("open");
+        document.getElementById("search-menu").classList.remove("open");
+        document.getElementById('login-modal').style.display = 'none';
+        document.getElementById('register-modal').style.display = 'none';
+        document.getElementById("overlay").classList.remove("open");
+
+    });
+
+    function showLoginModal() {
+        document.getElementById('login-modal').style.display = 'block';
+        document.getElementById('register-modal').style.display = 'none';
+        document.getElementById('overlay').classList.add('show'); 
+        document.getElementById("overlay").classList.add("open");
+        }
+        document.getElementById("login-logo").addEventListener("click", showLoginModal);
+ 
+    function closeLoginModal() {
+        document.getElementById('login-modal').style.display = 'none';
+        document.getElementById('overlay').classList.remove('open'); 
+    }
+
+   
+    function showRegisterModal() {
+        document.getElementById('register-modal').style.display = 'block';
+        document.getElementById('login-modal').style.display = 'none';
+        document.getElementById('overlay').classList.add('open'); 
+    }
+
+  
+    function closeRegisterModal() {
+        document.getElementById('register-modal').style.display = 'none';
+        document.getElementById('overlay').classList.remove('open'); 
+    }
+
+   
+    document.getElementById('register-form').addEventListener('submit', function(event) {
+        const password = document.getElementById('register-password').value.trim();
+        const confirmPassword = document.getElementById('confirm-password').value.trim();
+
+        if (password !== confirmPassword) {
+            alert("Passwords do not match!");
+            event.preventDefault(); 
+            return false; 
+        }
+    });
+    function togglePlay() {
+        let video = document.getElementById('background-video');
+        let playPauseBtn = document.getElementById('play-pause-btn');
+
+        video.paused ? video.play() : video.pause();
+        playPauseBtn.innerHTML = `<i class="fas ${video.paused ? 'fa-play' : 'fa-pause'}"></i>`;
+    }
+
+    function toggleMute() {
+        let video = document.getElementById('background-video');
+        let muteUnmuteBtn = document.getElementById('mute-unmute-btn');
+
+        video.muted = !video.muted;
+        muteUnmuteBtn.innerHTML = `<i class="fas ${video.muted ? 'fa-volume-mute' : 'fa-volume-up'}"></i>`;
+    }
+    
+    function showSubMenu(type) {
+        document.getElementById("main-menu").classList.add("hiddenn");
+        document.getElementById("submenu-" + type).classList.add("active");
+    }
+
+    function backToMainMenu() {
+        document.getElementById("main-menu").classList.remove("hiddenn");
+        document.querySelectorAll(".submenu").forEach(menu => {
+            menu.classList.remove("active");
+        });
+    }
+    document.getElementById('login-form').addEventListener('submit', function(event) {
+        var email = document.querySelector('#login-form input[type="email"]').value.trim();
+        var password = document.querySelector('#login-form input[type="password"]').value.trim();
+        var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailPattern.test(email)) {
+            alert("请输入有效的邮箱地址");
+            event.preventDefault();
+            return;
+        }
+        if (password === "") {
+            alert("密码不能为空");
+            event.preventDefault();
+            return;
+        }
+    });
+
+    document.getElementById('register-form').addEventListener('submit', function(event) {
+        var username = document.getElementById('register-username').value.trim();
+        var email = document.querySelector('#register-form input[type="email"]').value.trim();
+        var password = document.getElementById('register-password').value.trim();
+        var confirmPassword = document.getElementById('confirm-password').value.trim();
+        var usernamePattern = /^\w{1,8}$/;
+        var passwordPattern = /^(?=.*[a-zA-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{1,16}$/;
+        var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!usernamePattern.test(username)) {
+            alert("用户名格式不正确，应为1-8位的字母、数字或下划线");
+           event.preventDefault();
+            return;
+        }
+        if (!emailPattern.test(email)) {
+            alert("请输入有效的邮箱地址");
+            event.preventDefault();
+            return;
+        }
+        if (!passwordPattern.test(password)) {
+            alert("密码格式不正确，应为1-16位，并至少包含一个字母、一个数字和一个特殊字符 (@$!%*?&)");
+            event.preventDefault();
+            return;
+        }
+        if (password !== confirmPassword) {
+            alert("两次输入的密码不一致");
+            event.preventDefault();
+            return;
+        }
+    });
+</script>
+</body>
+</html>
