@@ -4,8 +4,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>主页</title>
-    <link rel="stylesheet" href="HomepageEN.css">
+    <title>商品</title>
+    <link rel="stylesheet" href="../assets/css/good.css">
 </head>
 <body>
 <header>
@@ -24,12 +24,12 @@
     <div class="modal-close-btn" onclick="closeLoginModal()">&times;</div>
     <h2>登陆</h2>
     <form class="modal-form" id="login-form">
-        <input type="email" placeholder="邮箱" required>
+        <input type="email" placeholder="邮件" required>
         <input type="password" placeholder="密码" required>
         <button type="submit">登陆</button>
     </form>
     <div class="switch-modal">
-        <p>还没有账号？ <a onclick="showRegisterModal()">在此注册</a></p>
+        <p>还没有账户？ <a onclick="showRegisterModal()">在此注册</a></p>
     </div>
 </div>
 
@@ -38,123 +38,92 @@
     <h2>注册</h2>
     <form class="modal-form" id="register-form">
         <input type="text" id="register-username" placeholder="用户名" pattern="^\w{1,8}$" required>
-        <input type="email" placeholder="邮箱" required>
+        <input type="email" placeholder="邮件" required>
         <input type="password" id="register-password" placeholder="密码" pattern="^(?=.*[a-zA-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{1,16}$" required>
         <input type="password" id="confirm-password" placeholder="确认密码" required>
-        <button type="submit">注册</button>
+        <button type="submit">Register</button>
     </form>
     <div class="switch-modal">
-        <p>已有账号？ <a onclick="showLoginModal()">在此登陆</a></p>
+        <p>已有账户？ <a onclick="showLoginModal()">再此登陆</a></p>
     </div>
 </div>
-
-    <div class="video-container">
-        <video id="background-video" autoplay loop muted>
-            <source src="movie.mp4" type="video/mp4">
-            您的浏览器不支持此视频。
-        </video>
-        <div class="video-controls">
-            <button id="play-pause-btn" onclick="togglePlay()"><i class="fas fa-play"></i></button>
-            <button id="mute-unmute-btn" onclick="toggleMute()"><i class="fas fa-volume-mute"></i></button>
-        </div>
+<div class="product-container">
+    <div class="product-images">
+      <img src="../assets/images/productn1.jpg" alt="商品图1">
+      <img src="../assets/images/productn2.jpg" alt="商品图2">
+      <img src="../assets/images/productn3.jpg" alt="商品图3">
+      <img src="../assets/images/productn4.jpg" alt="商品图4">
+  
+      <div class="reviews">
+        <h3>用户评价</h3>
+        <div class="review-item">⭐⭐⭐⭐⭐ 尺码刚好，面料舒服，性价比高！</div>
+        <div class="review-item">⭐⭐⭐⭐ 颜色有点偏差但整体不错。</div>
+      </div>
     </div>
+    <div class="product-info">
+      <div class="product-title">男女同款优质纯棉圆领T恤</div>
+  
+      <div class="colors">
+        <p>颜色：</p>
+        <input type="radio" id="color1" name="color" checked>
+        <label for="color1">白色</label>
+        <input type="radio" id="color2" name="color">
+        <label for="color2">黑色</label>
+        <input type="radio" id="color3" name="color">
+        <label for="color3">灰色</label>
+      </div>
+  
+      <div class="sizes">
+        <p>尺码：</p>
+        <input type="radio" id="size-s" name="size">
+        <label for="size-s">S</label>
+        <input type="radio" id="size-m" name="size" checked>
+        <label for="size-m">M</label>
+        <input type="radio" id="size-l" name="size">
+        <label for="size-l">L</label>
+        <input type="radio" id="size-xl" name="size">
+        <label for="size-xl">XL</label>
+      </div>
+  
+      <div class="price">￥99.00</div>
+  
+      <div class="buttons">
+        <button class="add-cart">加入购物车</button>
+        <button class="buy-now">立即购买</button>
+      </div>
+    </div>
+  </div>
 
-
-    <div class="content">
-        <div id="women-content" class="hidden">
-            <h1>WOMEN</h1>
-            <div class="gallery">
-                <a href="GoodEN.html" class="gallery-item">
-                    <img src="women1.jpg" alt="Women Item 1">
-                    <div class="description">荷叶边装饰连衣裙</div>
-                </a>
-                <a href="GoodEN.html" class="gallery-item">
-                    <img src="women2.jpg" alt="Women Item 2">
-                    <div class="description">罗纹针织海滩连衣裙</div>
-                </a>
-                <a href="GoodEN.html" class="gallery-item">
-                    <img src="women3.jpg" alt="Women Item 3">
-                    <div class="description">亚麻混纺衬衫裙</div>
-                </a>
-            </div>
-        </div>
+  <div class="us">
+    <h1>本网站由FF(FashFuse)倾情制作。</h1>
+    <p> 阿相 </p>
+    <p> 梅莉托</p>
+    <p> 破耳兔 </p>
+    <p>（以上排名不分先后！）</p>
+    <li><a href="HelpCH.html">帮助</a></li>
+    <li><a href="FeedbackCH.html">反馈</a></li>
+</div>
     
-        <div id="men-content" class="hidden">
-            <h1>MEN</h1>
-            <div class="gallery">
-                <a href="GoodEN.html" class="gallery-item">
-                    <img src="men1.jpg" alt="Men Item 1">
-                    <div class="description">宽松牛仔裤</div>
-                </a>
-                <a href="GoodEN.html" class="gallery-item">
-                    <img src="men2.jpg" alt="Men Item 2">
-                    <div class="description">宽松版型T恤</div>
-                </a>
-                <a href="GoodEN.html" class="gallery-item">
-                    <img src="men3.jpg" alt="Men Item 3">
-                    <div class="description">宽松牛仔裤</div>
-                </a>
-            </div>
+
+    <nav id="side-menu" class="side-menu">
+        <div id="main-menu">
+            <h2>菜单</h2>
+            <ul>
+                <li><a href="MenCH.html" >男士</a></li>
+                <li><a href="WomenCH.html" >女士</a></li>
+                <li><a href="KidsCH.html" >儿童</a></li>
+            </ul>
         </div>
-    
-        <div id="kids-content" class="hidden">
-            <h1>KIDS</h1>
-            <div class="gallery">
-                <a href="GoodEN.html" class="gallery-item">
-                    <img src="kids1.jpg" alt="Kids Item 1">
-                    <div class="description">绉褶吊带上衣</div>
-                </a>
-                <a href="GoodEN.html" class="gallery-item">
-                    <img src="kids2.jpg" alt="Kids Item 2">
-                    <div class="description">亚麻混纺套装</div>
-                </a>
-                <a href="GoodEN.html" class="gallery-item">
-                    <img src="kids3.jpg" alt="Kids Item 3">
-                    <div class="description">印花纯棉T恤</div>
-                </a>
-            </div>
-        </div>
-    </div>
-
-    <div class="us">
-        <h1>本网站由FF(FashFuse)倾情制作。</h1>
-        <p> 阿相 </p>
-        <p> 梅莉托</p>
-        <p> 破耳兔 </p>
-        <p>（以上排名不分先后！）</p>
-        <li><a href="HelpCH.html">帮助</a></li>
-        <li><a href="FeedbackCH.html">反馈</a></li>
-    </div>
-        
-
-
-<nav id="side-menu" class="side-menu">
-    <div id="main-menu">
-        <h2>菜单</h2>
-        <ul>
-            <li><a href="MenCH.html" >男士</a></li>
-            <li><a href="WomenCH.html" >女士</a></li>
-            <li><a href="KidsCH.html" >儿童</a></li>
-        </ul>
-    </div>
-</nav>
+    </nav>
 
 <nav id="search-menu" class="search-menu">
     <h2>购物车</h2>
-    <p>您的购物车为空。</p>
+    <p>购物车为空</p>
 </nav>
 
 <div id="overlay" class="overlay"></div>
 
 <script>
-    window.addEventListener("scroll", function() {
-        let scrollPosition = window.scrollY;
-        let maxScroll = 1000; // 多少滚动距离达到完全可见
-        let opacity = Math.min(scrollPosition / maxScroll, 1);
-        let header = document.querySelector("header");
-        header.style.opacity = opacity;
-        header.style.background = `rgba(255, 255, 255, ${opacity})`;
-    });
     document.getElementById("menu-logo").addEventListener("click", function() {
         document.getElementById("side-menu").classList.add("open");
         document.getElementById("overlay").classList.add("open");
@@ -226,7 +195,6 @@
         video.muted = !video.muted;
         muteUnmuteBtn.innerHTML = `<i class="fas ${video.muted ? 'fa-volume-mute' : 'fa-volume-up'}"></i>`;
     }
-    
     function showSubMenu(type) {
         document.getElementById("main-menu").classList.add("hiddenn");
         document.getElementById("submenu-" + type).classList.add("active");

@@ -4,9 +4,10 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Help</title>
-    <link rel="stylesheet" href="Help.css">
+    <title>Feedback</title>
+    <link rel="stylesheet" href="../assets/css/FeedbackEN.css">
 </head>
+
 <body>
 <header>
     <div class="logo" id="menu-logo">FashFuse</div>
@@ -47,57 +48,50 @@
     </div>
 </div>
 
-<div class="container">
-    <h1>Frequently Asked Questions</h1>
-    <input type="text" id="question" placeholder="Please enter your question">
-    
-    <div class="content">
-        <div class="question-list" id="online-shopping">
-            <h2>Online Shopping</h2>
-            <div class="question" onclick="showAnswer('how-to-order')">How do I place an order on the official website?</div>
-            <div class="answer" id="how-to-order">Placing an order on the official website is very simple. First, browse the products you are interested in, then click the "Add to Cart" button.</div>
-            <div class="question" onclick="showAnswer('when-to-confirm')">When can I confirm my order?</div>
-            <div class="answer" id="when-to-confirm">Your order will be confirmed immediately after placing it on the official website.</div>
-        </div>
-
-        <div class="question-list" id="delivery-returns">
-            <h2>Delivery and Returns</h2>
-            <div class="question" onclick="showAnswer('shipping-time')">How long does it take for my order to be shipped?</div>
-            <div class="answer" id="shipping-time">Orders are usually shipped within 24 hours.</div>
-            <div class="question" onclick="showAnswer('shipping-area')">Is there a limited delivery area?</div>
-            <div class="answer" id="shipping-area">Our delivery service covers most areas worldwide.</div>
-        </div>
-
-        <div class="question-list" id="account">
-            <h2>My Account</h2>
-            <div class="question" onclick="showAnswer('account-benefits')">What are the benefits of registering for "My Account"?</div>
-            <div class="answer" id="account-benefits">Registering for an account allows you to enjoy personalized recommendations and order tracking services.</div>
-            <div class="question" onclick="showAnswer('forgot-password')">Where can I recover my account password?</div>
-            <div class="answer" id="forgot-password">You can recover your password by clicking the "Forgot Password" link on the login page.</div>
-        </div>
+<form method="post" action="Feedback.php">
+    <div class="Group">
+        <p>Recipient: Us</p>
     </div>
-</div>
+    <div class="Group">
+        <textarea name="suggestion" rows="5" placeholder="Write your suggestion here" onfocus="this.placeholder=''" onblur="this.placeholder='Write your introduction here'" required></textarea>
+    </div>
+    <div class="Group">
+        <input type="text" name="username" placeholder="Your Name" onfocus="this.placeholder=''" onblur="this.placeholder='Your Name'" required>
+    </div>
+    <div class="Group">
+        <input type="email" name="email" placeholder="Your Email Address" onfocus="this.placeholder=''" onblur="this.placeholder='Your Email Address'" required>
+    </div>
+    <div class="choose">
+            <label>
+                <input type="checkbox" name="send_feedback" value="yes">
+                Send feedback results to my email
+            </label>
+    </div>
+    <div class="Group">
+        <button type="submit" class="btn" name="reg_user">Send</button>
+    </div>
+</form>
+
 <div class="us">
     <h1> This website is sponsored and supported by Grand Lisboa Macau!</h1>
     <p> Lil XiAng </p>
     <p> Meritor </p>
     <p> Poertu </p>
     <p>(The above rankings are in no particular order!)</p>
-    <li><a href="Help.html">Help</a></li>
-    <li><a href="Feedback.html">Feedback</a></li>
+    <li><a href="HelpEN.html">Help</a></li>
+    <li><a href="FeedbackEN.html">Feedback</a></li>
 </div>
-    
 
-    <nav id="side-menu" class="side-menu">
-        <div id="main-menu">
-            <h2>menu</h2>
-            <ul>
-                <li><a href="MenEN.html" o>Men</a></li>
-                <li><a href="WomenEN.html" >Women</a></li>
-                <li><a href="KidsEN.html" >Kids</a></li>
-            </ul>
-        </div>
-    </nav>
+<nav id="side-menu" class="side-menu">
+    <div id="main-menu">
+        <h2>menu</h2>
+        <ul>
+            <li><a href="MenEN.html" >Men</a></li>
+            <li><a href="WomenEN.html" >Women</a></li>
+            <li><a href="KidsEN.html" >Kids</a></li>
+        </ul>
+    </div>
+</nav>
 
 <nav id="search-menu" class="search-menu">
     <h2>Shopping Cart</h2>
@@ -184,14 +178,10 @@
     }
 
     function backToMainMenu() {
-        document.getElementById("main-menu").classList.remove("hiddenn");
+        ocument.getElementById("main-menu").classList.remove("hiddenn");
         document.querySelectorAll(".submenu").forEach(menu => {
             menu.classList.remove("active");
         });
-    }
-    function showAnswer(questionId) {
-        document.querySelector('.answer.active')?.classList.remove('active');
-        document.getElementById(questionId)?.classList.add('active');
     }
     document.getElementById('login-form').addEventListener('submit', function(event) {
         var email = document.querySelector('#login-form input[type="email"]').value.trim();
@@ -199,7 +189,7 @@
         var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         if (!emailPattern.test(email)) {
             alert("Please enter a valid email address");
-           event.preventDefault();
+            event.preventDefault();
             return;
         }
         if (password === "") {

@@ -4,17 +4,17 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Search</title>
-    <link rel="stylesheet" href="SearchEN.css">
+    <title>儿童</title>
+    <link rel="stylesheet" href="../assets/css/Kids.css">
 </head>
 <body>
 <header>
     <div class="logo" id="menu-logo">FashFuse</div>
     <nav class="nav-icons">
-        <a href="HomepageEN.html" class="icon"><i class="fas fa-home"></i></a>
-        <a href="SearchEN.html" class="icon"><i class="fas fa-search"></i></a>
+        <a href="HomepageCH.html" class="icon"><i class="fas fa-home"></i></a>
+        <a href="SearchCH.html" class="icon"><i class="fas fa-search"></i></a>
         <a id="login-logo" class="icon"><i class="fas fa-user"></i></a>
-        <a href="FavouritesEN.html" class="icon"><i class="fas fa-heart"></i></a>
+        <a href="FavouritesCH.html" class="icon"><i class="fas fa-heart"></i></a>
         <a id="cart-logo" class="icon"><i class="fas fa-shopping-cart"></i></a>
     </nav>
 </header>
@@ -22,103 +22,83 @@
 <!-- 登录和注册窗口 -->
 <div class="login-modal" id="login-modal">
     <div class="modal-close-btn" onclick="closeLoginModal()">&times;</div>
-    <h2>Login</h2>
+    <h2>登陆</h2>
     <form class="modal-form" id="login-form">
-        <input type="email" placeholder="Email" required>
-        <input type="password" placeholder="Password" required>
-        <button type="submit">Login</button>
+        <input type="email" placeholder="邮箱" required>
+        <input type="password" placeholder="密码" required>
+        <button type="submit">登陆</button>
     </form>
     <div class="switch-modal">
-        <p>Don't have an account? <a onclick="showRegisterModal()">Register here</a></p>
+        <p>还没有账号？ <a onclick="showRegisterModal()">在此注册</a></p>
     </div>
 </div>
 
 <div class="register-modal" id="register-modal">
     <div class="modal-close-btn" onclick="closeRegisterModal()">&times;</div>
-    <h2>Register</h2>
+    <h2>注册</h2>
     <form class="modal-form" id="register-form">
-        <input type="text" id="register-username" placeholder="Username" pattern="^\w{1,8}$" required>
-        <input type="email" placeholder="Email" required>
-        <input type="password" id="register-password" placeholder="Password" pattern="^(?=.*[a-zA-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{1,16}$" required>
-        <input type="password" id="confirm-password" placeholder="Confirm Password" required>
-        <button type="submit">Register</button>
+        <input type="text" id="register-username" placeholder="用户名" pattern="^\w{1,8}$" required>
+        <input type="email" placeholder="邮箱" required>
+        <input type="password" id="register-password" placeholder="密码" pattern="^(?=.*[a-zA-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{1,16}$" required>
+        <input type="password" id="confirm-password" placeholder="确认密码" required>
+        <button type="submit">注册</button>
     </form>
     <div class="switch-modal">
-        <p>Already have an account? <a onclick="showLoginModal()">Login here</a></p>
+        <p>已有账号？ <a onclick="showLoginModal()">在此登陆</a></p>
     </div>
 </div>
-
-<div style="margin-top: 100px; text-align: center;">
-    <form>
-        <input id="N" type="text" placeholder="Please enter the name of the product you are looking for"><br/><br/>
-        <button id="submit" type="button" onclick="submit()">Search</button>
-    </form>
-</div>
-
-<div>
-    <h2>Guess you're going to choose</h2>
-    <div class="suggestions">
-        <a href="GoodEN.html" class="product">
-            <img src="product1.jpg" alt="Product 1">
-            <p>COTTON DRESS</p>
-        </a>
-        <a href="GoodEN.html" class="product">
-            <img src="product2.jpg" alt="Product 2">
-            <p>EMBROIDERED LINEN-BLEND SHIRT</p>
-        </a>
-        <a href="GoodEN.html" class="product">
-            <img src="product3.jpg" alt="Product 3">
-            <p>PLEATED STRAPPY TOP</p>
-        </a>
-        <a href="GoodEN.html" class="product">
-            <img src="product4.jpg" alt="Product 4">
-            <p>LOOSE-FIT WASHED T-SHIRT</p>
-        </a>
-        <a href="GoodEN.html" class="product">
-            <img src="product5.jpg" alt="Product 5">
-            <p>REGULAR-FIT SWEATSHORTS</p>
-        </a>
-        <a href="GoodEN.html" class="product">
-            <img src="product6.jpg" alt="Product 6">
-            <p>BAGGY JEANS</p>
-        </a>
-        <a href="GoodEN.html" class="product">
-            <img src="product7.jpg" alt="Product 7">
-            <p>LADYBUG DRESS</p>
-        </a>
-        <a href="GoodEN.html" class="product">
-            <img src="product8.jpg" alt="Product 8">
-            <p>BRUSHED-INSIDE JOGGERS</p>
-        </a>
+<section class="kids-main-categories">
+    <h2 style="text-align: center; margin-top: 40px;">童装分类</h2>
+    <div class="category-row">
+      <a href="#" class="category-block">
+        <img src="../assets/images/kids-top.png" alt="上装">
+        <p>上装</p>
+        <span>T恤 / 卫衣 / 衬衫</span>
+      </a>
+      <a href="#" class="category-block">
+        <img src="../assets/images/kids-bottom.png" alt="下装">
+        <p>下装</p>
+        <span>短裤 / 长裤 / 打底裤</span>
+      </a>
+      <a href="#" class="category-block">
+        <img src="../assets/images/kids-outerwear.png" alt="外套">
+        <p>外套</p>
+        <span>棉服 / 风衣 / 小西装</span>
+      </a>
+      <a href="#" class="category-block">
+        <img src="../assets/images/kids-uniform.png" alt="校服/园服">
+        <p>校服 / 园服</p>
+        <span>园服 / 表演服 / 制服</span>
+      </a>
     </div>
-</div>
+  </section>
 
-<div class="us">
-    <h1> This website is sponsored and supported by Grand Lisboa Macau!</h1>
-    <p> Lil XiAng </p>
-    <p> Meritor </p>
-    <p> Poertu </p>
-    <p>(The above rankings are in no particular order!)</p>
-    <li><a href="Help.html">Help</a></li>
-    <li><a href="Feedback.html">Feedback</a></li>
+  <div class="us">
+    <h1>本网站由FF(FashFuse)倾情制作。</h1>
+    <p> 阿相 </p>
+    <p> 梅莉托</p>
+    <p> 破耳兔 </p>
+    <p>（以上排名不分先后！）</p>
+    <li><a href="HelpCH.html">帮助</a></li>
+    <li><a href="FeedbackCH.html">反馈</a></li>
 </div>
-
+    
 
     <nav id="side-menu" class="side-menu">
         <div id="main-menu">
-            <h2>menu</h2>
+            <h2>菜单</h2>
             <ul>
-                <li><a href="MenEN.html" >Men</a></li>
-                <li><a href="WomenEN.html" >Women</a></li>
-                <li><a href="KidsEN.html" >Kids</a></li>
+                <li><a href="MenCH.html" >男士</a></li>
+                <li><a href="WomenCH.html" >女士</a></li>
+                <li><a href="KidsCH.html" >儿童</a></li>
             </ul>
         </div>
     </nav>
 
-<nav id="search-menu" class="search-menu">
-    <h2>Shopping Cart</h2>
-    <p>Your cart is empty.</p>
-</nav>
+    <nav id="search-menu" class="search-menu">
+        <h2>购物车</h2>
+        <p>您的购物车为空。</p>
+    </nav>
 
 <div id="overlay" class="overlay"></div>
 
@@ -197,7 +177,7 @@
     function showSubMenu(type) {
         document.getElementById("main-menu").classList.add("hiddenn");
         document.getElementById("submenu-" + type).classList.add("active");
-    }   
+    }
 
     function backToMainMenu() {
         document.getElementById("main-menu").classList.remove("hiddenn");
@@ -210,12 +190,12 @@
         var password = document.querySelector('#login-form input[type="password"]').value.trim();
         var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         if (!emailPattern.test(email)) {
-            alert("Please enter a valid email address");
-           event.preventDefault();
+            alert("请输入有效的邮箱地址");
+            event.preventDefault();
             return;
         }
         if (password === "") {
-            alert("Password cannot be empty");
+            alert("密码不能为空");
             event.preventDefault();
             return;
         }
@@ -230,22 +210,22 @@
         var passwordPattern = /^(?=.*[a-zA-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{1,16}$/;
         var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         if (!usernamePattern.test(username)) {
-            alert("Invalid username format. It should be 1-8 characters long, containing letters, numbers, or underscores");
-            event.preventDefault();
+            alert("用户名格式不正确，应为1-8位的字母、数字或下划线");
+           event.preventDefault();
             return;
         }
         if (!emailPattern.test(email)) {
-            alert("Please enter a valid email address");
+            alert("请输入有效的邮箱地址");
             event.preventDefault();
             return;
         }
         if (!passwordPattern.test(password)) {
-            alert("Invalid password format. It should be 1-16 characters long and must include at least one letter, one number, and one special character (@$!%*?&)");
+            alert("密码格式不正确，应为1-16位，并至少包含一个字母、一个数字和一个特殊字符 (@$!%*?&)");
             event.preventDefault();
             return;
         }
         if (password !== confirmPassword) {
-            alert("Passwords do not match");
+            alert("两次输入的密码不一致");
             event.preventDefault();
             return;
         }
