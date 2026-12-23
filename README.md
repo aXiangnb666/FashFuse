@@ -30,8 +30,7 @@
 
 ```
 FashFuse/
-├── http_files/
-│   └── index.html              # 入口：语言选择欢迎页
+├── index.html                  # 入口：语言选择欢迎页
 ├── pages/                      # 18 个中英文双语页面
 │   ├── HomepageEN / HomepageCH        # 英文 / 中文主页
 │   ├── MenEN / MenCH                  # 男装分类
@@ -61,9 +60,9 @@ FashFuse/
 
 ## 本地运行
 
-方式一（最简）：直接用浏览器打开 `http_files/index.html`。
+方式一（最简）：直接用浏览器打开 `index.html`。
 
-方式二（推荐，避免路径问题）：在根目录启动静态服务器，然后访问 `http://localhost:8000/http_files/`：
+方式二（推荐，避免路径问题）：在根目录启动静态服务器，然后访问 `http://localhost:8000/`：
 
 ```bash
 python -m http.server 8000
